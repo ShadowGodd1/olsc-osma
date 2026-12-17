@@ -3,18 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OLSC Osma â€” Type Specimen</title>
+    <title>OLSC Osma — type specimen · Open Library of Somali Community</title>
+    <meta
+      name="description"
+      content="OLSC Osma is the open-source brand typeface of the Open Library of Somali Community (OLSC): a monoline, unicase Latin display face with Osmanya-inspired scribal strokes."
+    />
+    <meta name="theme-color" content="#0e3a36" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
-
       @font-face {
         font-family: "OLSC Osma";
-        src: url("./olsc-osma.woff2") format("woff2"), url("./olsc-osma.ttf") format("truetype");
+        src: url("olsc-osma.woff2") format("woff2"), url("olsc-osma.ttf") format("truetype");
         font-weight: 400;
         font-style: normal;
         font-display: swap;
       }
-
       :root {
         --bone: #f6f1e6;
         --cream: #fcf9f2;
@@ -25,262 +28,217 @@
         --sage: #dce7dc;
         --muted: #575a52;
         --line: rgba(22, 26, 23, 0.16);
-        --mono: "IBM Plex Mono", monospace;
-        --sans: "Instrument Sans", "Segoe UI", sans-serif;
-        --serif: "Fraunces", Georgia, serif;
-        --osma: "OLSC Osma", "IBM Plex Mono", monospace;
       }
-
       * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
         background: var(--bone);
         color: var(--ink);
-        font-family: var(--sans);
+        font-family: "OLSC Osma", Georgia, serif;
+        line-height: 1.55;
         -webkit-font-smoothing: antialiased;
       }
-      .wrap { width: min(100% - 48px, 1240px); margin-inline: auto; }
-      .mono {
-        font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 22px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      header .mark {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-      header .mark i {
-        width: 10px;
-        height: 10px;
-        background: var(--clay);
-        transform: rotate(45deg);
-      }
-      section { padding: 54px 0; border-bottom: 1px solid var(--line); }
-      .hero-type {
-        padding: 64px 0 58px;
-      }
-      .hero-type .name {
-        margin: 10px 0 0;
-        color: var(--teal);
-        font-family: var(--osma);
-        font-size: clamp(72px, 13vw, 190px);
-        line-height: 0.9;
-        letter-spacing: 0.01em;
-      }
-      .hero-type .tagline {
-        max-width: 760px;
-        margin: 26px 0 0;
-        color: var(--muted);
-        font-size: 17px;
-        line-height: 1.6;
-      }
-      .big-sample {
-        margin: 0;
-        color: var(--ink);
-        font-family: var(--osma);
-        font-size: clamp(38px, 5.6vw, 82px);
-        line-height: 1.05;
-        letter-spacing: 0.005em;
-      }
-      .big-sample em {
-        color: var(--clay);
-        font-style: normal;
-      }
-      .sample-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-        gap: 40px;
-        align-items: end;
-      }
-      .osman-compare {
-        padding: 24px;
-        border-radius: 16px;
-        background: var(--teal);
-        color: var(--cream);
-        text-align: center;
-      }
-      .osman-compare .word {
-        margin: 10px 0 0;
-        font-family: "Noto Sans Osmanya";
-        font-size: clamp(38px, 4.4vw, 64px);
-        line-height: 1.1;
-      }
-      .osman-compare .latin {
-        margin: 12px 0 0;
-        color: var(--saffron);
-        font-family: var(--osma);
-        font-size: 26px;
-        letter-spacing: 0.04em;
-      }
-      .osman-compare .mono { color: rgba(252, 249, 242, 0.62); margin-top: 12px; }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-        gap: 10px;
-        margin-top: 22px;
-      }
-      .cell {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        aspect-ratio: 1;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: var(--cream);
-        color: var(--teal);
-        font-family: var(--osma);
-        font-size: 42px;
-        line-height: 1;
-      }
-      .specimens {
-        display: grid;
-        gap: 26px;
-        margin-top: 22px;
-      }
-      .spec {
-        display: grid;
-        grid-template-columns: 110px 1fr;
-        gap: 18px;
-        align-items: baseline;
-        padding-bottom: 20px;
-        border-bottom: 1px dashed var(--line);
-      }
-      .spec:last-child { border-bottom: 0; padding-bottom: 0; }
-      .spec p {
-        margin: 0;
-        font-family: var(--osma);
-        line-height: 1.12;
-      }
-      .s-xl { font-size: clamp(42px, 6vw, 88px); }
-      .s-lg { font-size: clamp(32px, 4vw, 56px); }
-      .s-md { font-size: clamp(24px, 2.8vw, 38px); }
-      .s-sm { font-size: clamp(18px, 1.8vw, 24px); }
-      .s-xs { font-size: 15px; letter-spacing: 0.02em; }
-      .s-xl span { color: var(--clay); }
-      .dark-panel {
-        margin-top: 26px;
-        padding: 34px;
-        border-radius: 18px;
-        background: var(--teal);
-        color: var(--cream);
-      }
-      .dark-panel .big-sample { color: var(--cream); }
-      .dark-panel .big-sample em { color: var(--saffron); }
-      .clay-panel {
-        margin-top: 14px;
-        padding: 34px;
-        border-radius: 18px;
-        background: var(--clay);
-        color: var(--cream);
-      }
-      .clay-panel .big-sample { color: var(--cream); }
-      .cells-punct .cell { font-size: 30px; }
-      footer { padding: 26px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
+      a { color: inherit; }
+      .wrap { width: min(100% - 48px, 1120px); margin-inline: auto; }
+      header.top { background: var(--teal); color: var(--cream); padding: 18px 0; }
+      header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+      .brand { font-size: 20px; text-decoration: none; letter-spacing: 0.02em; }
+      .top nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+      .top nav a { text-decoration: none; opacity: 0.9; }
+      .top nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+      .hero { padding: clamp(42px, 7vw, 88px) 0 44px; }
+      .eyebrow { margin: 0 0 14px; color: var(--clay); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+      .hero h1 { margin: 0; font-weight: 400; font-size: clamp(48px, 9vw, 112px); line-height: 0.96; letter-spacing: -0.01em; }
+      .hero h1 span { color: var(--clay); }
+      .hero .lede { max-width: 60ch; margin: 24px 0 0; color: var(--muted); font-size: clamp(17px, 1.8vw, 21px); line-height: 1.55; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 9px 16px; border: 1px solid var(--teal); border-radius: 10px; background: var(--teal); color: var(--cream); font-size: 15px; text-decoration: none; }
+      .btn:hover { background: var(--clay); border-color: var(--clay); }
+      .btn.ghost { background: transparent; color: var(--ink); border-color: rgba(22, 26, 23, 0.35); }
+      .btn.ghost:hover { background: var(--cream); }
+      .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+      section { padding: 12px 0 32px; }
+      .panel { padding: clamp(22px, 4vw, 44px); border: 1px solid var(--line); border-radius: 20px; background: var(--cream); }
+      .panel + .panel { margin-top: 16px; }
+      .panel.dark { background: var(--teal); color: var(--cream); border-color: transparent; }
+      .panel.clay { background: var(--clay); color: var(--cream); border-color: transparent; }
+      .label { display: block; margin-bottom: 14px; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+      .dark .label, .clay .label { color: var(--saffron); }
+      .specimen + .specimen { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+      .dark .specimen + .specimen, .clay .specimen + .specimen { border-color: rgba(252, 249, 242, 0.2); }
+      .s-xl { margin: 0; font-size: clamp(34px, 6vw, 72px); line-height: 1.02; }
+      .s-lg { margin: 0; font-size: clamp(26px, 3.8vw, 44px); line-height: 1.08; }
+      .s-md { margin: 0; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.2; }
+      .s-body { margin: 0; max-width: 66ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.65; }
+      .s-sm { margin: 0; font-size: 15px; line-height: 1.55; }
+      .accent { color: var(--clay); }
+      .dark .accent, .clay .accent { color: var(--saffron); }
+      .glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; margin-top: 12px; }
+      .glyph { display: grid; min-height: 68px; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--bone); font-size: 30px; line-height: 1; }
+      .glyph small { display: block; margin-top: 3px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 9px; }
+      .glyph-grid { display: grid; gap: 18px; }
+      .glyph-group h3 { margin: 0 0 6px; font-weight: 400; font-size: 18px; }
+      .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+      .note { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--cream); }
+      .note h3 { margin: 0 0 6px; font-weight: 400; font-size: 22px; }
+      .note p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+      footer { margin-top: 28px; padding: 30px 0 46px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+      footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      footer a { color: var(--teal); }
       @media (max-width: 760px) {
-        .wrap { width: min(100% - 36px, 1240px); }
-        .sample-row { grid-template-columns: 1fr; }
-        .spec { grid-template-columns: 1fr; gap: 4px; }
-        .grid { grid-template-columns: repeat(5, 1fr); }
-        .cell { font-size: 32px; }
-        .dark-panel, .clay-panel { padding: 22px; }
+        .wrap { width: min(100% - 36px, 1120px); }
+        .notes { grid-template-columns: 1fr; }
+        .glyphs { grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); }
+        .glyph { min-height: 58px; font-size: 24px; }
       }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <header>
-        <span class="mark"><i></i> OLSC Type Â· v1.0 specimen</span>
-        <span class="mono">Latin Â· Osmanya fashion Â· Monoline display</span>
-      </header>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html">OLSC Osma</a>
+        <nav aria-label="Specimen sections">
+          <a href="#specimen">Specimen</a>
+          <a href="#glyphs">Glyphs</a>
+          <a href="#notes">Design notes</a>
+          <a href="olsc-osma-1.0.zip" download>Download</a>
+        </nav>
+      </div>
+    </header>
 
-      <section class="hero-type">
-        <span class="mono">OLSC Osma Â· Regular</span>
-        <p class="name">OLSC Osma</p>
-        <p class="tagline">
-          A monoline Latin display typeface cut in the looping, hooked and rounded manner of
-          Osmanya lettering. Built for Somali headlines, titles and marks.
-        </p>
-      </section>
-
-      <section>
-        <div class="sample-row">
-          <div>
-            <p class="big-sample">Xusuusta waa la <em>wadaagaa.</em></p>
-            <p class="mono" style="margin-top: 18px">Hero line Â· capital + small-cap lowercase</p>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">Open Library of Somali Community · Type specimen</p>
+          <h1>OLSC <span>Osma.</span></h1>
+          <p class="lede">
+            A monoline, unicase Latin display typeface drawn in the hand of the Osmanya script — leaning stems,
+            curved entry hooks and open figure-eight terminals. Made for Somali memory, free for every shelf.
+          </p>
+          <div class="actions">
+            <a class="btn" href="olsc-osma-1.0.zip" download>Download family (ZIP)</a>
+            <a class="btn ghost" href="olsc-osma.woff2" download>WOFF2</a>
+            <a class="btn ghost" href="olsc-osma.ttf" download>TrueType</a>
+            <a class="btn ghost" href="OFL.txt">SIL OFL 1.1</a>
           </div>
-          <div class="osman-compare">
-            <span class="mono" style="color: rgba(252,249,242,.62)">OLSC Osma</span>
-            <p class="latin" style="font-size: 44px; margin: 14px 0 0; color: var(--saffron)">Aa Bb Gg</p>
-            <p class="mono" style="margin-top: 12px">Monoline Â· rounded terminals Â· 91 glyphs</p>
+          <ul class="meta">
+            <li>Version 1.0</li>
+            <li>106 glyphs</li>
+            <li>1000 units / em</li>
+            <li>Web &amp; desktop</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="specimen">
+        <div class="wrap">
+          <div class="panel">
+            <span class="label">Specimen · Basic Latin &amp; Somali</span>
+            <div class="specimen">
+              <p class="s-xl">Afku ma dhinto <span class="accent">haddii la xafido.</span></p>
+            </div>
+            <div class="specimen">
+              <p class="s-lg">Qoraalka horay. Codku wuu raacaa.</p>
+            </div>
+            <div class="specimen">
+              <p class="s-md">Hiddaha iyo Dhaqanka Soomaaliyeed · Muqdisho 1890—1990</p>
+            </div>
+            <div class="specimen">
+              <p class="s-body">
+                Buugaag, gabayo, codad iyo sawirro — kayd furan oo u siman akhristayaasha Soomaaliya iyo qurbaha.
+                Xusuusta waa la wadaagaa.
+              </p>
+            </div>
+            <div class="specimen">
+              <p class="s-sm">ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789 · OLSC·SUB·00427</p>
+            </div>
+          </div>
+
+          <div class="panel dark">
+            <span class="label">On deep teal</span>
+            <p class="s-lg">Every Somali story, <span class="accent">in one open shelf.</span></p>
+            <p class="s-body" style="margin-top: 14px">Maktabadda Furan ee Soomaaliyeed — hudheelka xusuusta ee qof walba u furan.</p>
+          </div>
+
+          <div class="panel clay">
+            <span class="label">On clay</span>
+            <p class="s-lg">Ma haysaa sheeko, sawir ama cajalad?</p>
           </div>
         </div>
       </section>
 
-      <section>
-        <span class="mono">A Â· Z</span>
-        <div class="grid" id="upper"></div>
-      </section>
-
-      <section>
-        <span class="mono">a Â· z</span>
-        <div class="grid" id="lower"></div>
-      </section>
-
-      <section>
-        <span class="mono">0 Â· 9 &amp; punctuation</span>
-        <div class="grid cells-punct" id="punct"></div>
-      </section>
-
-      <section>
-        <span class="mono">Somali specimens</span>
-        <div class="specimens">
-          <div class="spec"><span class="mono">Display 88</span><p class="s-xl">Afku ma dhinto <span>haddii la xafido.</span></p></div>
-          <div class="spec"><span class="mono">Display 56</span><p class="s-lg">Qoraalka horay. Codku wuu raacaa.</p></div>
-          <div class="spec"><span class="mono">Title 38</span><p class="s-md">Hiddaha iyo Dhaqanka Soomaaliyeed</p></div>
-          <div class="spec"><span class="mono">Heading 24</span><p class="s-sm">Muqdisho: Qarni la xasuusto Â· 1890â€”1990</p></div>
-          <div class="spec"><span class="mono">Label 15</span><p class="s-xs">KAYD Â· MAKTABADDA FURAN EE SOOMAALIYEED Â· KÂ·AUDIOÂ·01972</p></div>
-        </div>
-
-        <div class="dark-panel">
-          <p class="big-sample">Hal magac. Saddex farood. <em>Hal xusuus.</em></p>
-        </div>
-        <div class="clay-panel">
-          <p class="big-sample" style="font-size: clamp(30px, 4vw, 54px)">Ma haysaa sheeko, sawir ama cajalad?</p>
+      <section id="glyphs">
+        <div class="wrap">
+          <div class="panel glyph-grid">
+            <div>
+              <span class="label">Character set · 106 glyphs</span>
+              <div class="glyph-group">
+                <h3>Uppercase</h3>
+                <div class="glyphs" id="glyphs-upper" aria-label="Uppercase letters"></div>
+              </div>
+            </div>
+            <div class="glyph-group">
+              <h3>Lowercase · small-cap forms</h3>
+              <div class="glyphs" id="glyphs-lower" aria-label="Lowercase letters"></div>
+            </div>
+            <div class="glyph-group">
+              <h3>Figures &amp; punctuation</h3>
+              <div class="glyphs" id="glyphs-more" aria-label="Figures and punctuation"></div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <footer>
-        <span class="mono">OLSC Osma Â· 91 glyphs Â· TrueType</span>
-        <span class="mono">Design proposal Â· Kayd / OLSC</span>
-      </footer>
-    </div>
+      <section id="notes">
+        <div class="wrap">
+          <span class="label">Design notes</span>
+          <div class="notes">
+            <article class="note">
+              <h3>Unicase by design</h3>
+              <p>Osmanya is unicase, so OLSC Osma is too: lowercase letters take small-cap forms drawn from the same skeleton. Headlines and running text share one voice.</p>
+            </article>
+            <article class="note">
+              <h3>Drawn, not derived</h3>
+              <p>Each glyph is a centre-line drawing expanded with rounded caps and joins: 1000 units per em, cap height 700, x-height 518, stroke 78, with a 3.4° forward lean.</p>
+            </article>
+            <article class="note">
+              <h3>Open licence</h3>
+              <p>Released under the SIL Open Font License 1.1. Reserved Font Name: OLSC Osma. Use it, embed it, study it and share it — commercially or non-commercially.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Open Library of Somali Community (OLSC) · SIL OFL 1.1</span>
+        <span><a href="README.md">Font README</a> · <a href="#specimen">Back to top</a></span>
+      </div>
+    </footer>
 
     <script>
       const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
       const lower = "abcdefghijklmnopqrstuvwxyz".split("");
-      const punct = "0123456789.,:;!?'â€œâ€â€˜â€™â€“â€”()/&+%#@â€¦â†’Â·".split("");
-      const fill = (id, list) => {
-        document.getElementById(id).innerHTML = list.map((c) => `<span class="cell">${c}</span>`).join("");
-      };
-      fill("upper", upper);
-      fill("lower", lower);
-      fill("punct", punct);
+      const digits = "0123456789".split("");
+      const punct = ".,:;!?'\"“”‘’–—()/&+%#@…→·•=[]{}|\\<>_^~$*".split("");
+      function fill(id, chars) {
+        const host = document.getElementById(id);
+        for (const ch of chars) {
+          const cell = document.createElement("span");
+          cell.className = "glyph";
+          const glyph = document.createElement("span");
+          glyph.textContent = ch;
+          const code = document.createElement("small");
+          code.textContent = "U+" + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+          cell.append(glyph, code);
+          host.appendChild(cell);
+        }
+      }
+      fill("glyphs-upper", upper);
+      fill("glyphs-lower", lower);
+      fill("glyphs-more", digits.concat(punct));
     </script>
   </body>
 </html>
